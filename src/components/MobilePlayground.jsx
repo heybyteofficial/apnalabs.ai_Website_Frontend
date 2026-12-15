@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { whatsappDemo } from "@/config/playground";
 
-const waveHeights = [7, 14, 9, 18, 11, 16, 8, 20, 12, 15, 9, 17, 10, 19, 8, 13, 11, 16];
+const waveHeights = Array.from({ length: 32 }, (_, index) => {
+  const wave = Math.abs(Math.sin(index * 0.55)) * 0.65 + Math.abs(Math.sin(index * 1.7)) * 0.35;
+  return Math.round(6 + wave * 20);
+});
 
 function useInView(threshold) {
   const ref = useRef(null);
@@ -76,7 +79,7 @@ function WhatsAppChat({ reduced }) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="flex h-8 w-8 shrink-0 items-center justify-center text-wa-text"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-wa-text"
               aria-label={playing ? "Pause waves" : "Play waves"}
               aria-pressed={playing}
               onClick={() => setPlaying((value) => !value)}
@@ -84,7 +87,7 @@ function WhatsAppChat({ reduced }) {
               {playing ? <PauseIcon /> : <PlayIcon />}
             </button>
             <WaveBars playing={playing} />
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-[9px] text-paper">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-[10px] text-paper">
               You
             </span>
           </div>
@@ -141,12 +144,12 @@ function Bubble({ time, children }) {
 
 function WaveBars({ playing }) {
   return (
-    <span className="flex h-6 min-w-0 flex-1 items-center gap-[3px]" aria-hidden="true">
+    <span className="flex h-8 min-w-0 flex-1 items-center justify-between" aria-hidden="true">
       {waveHeights.map((height, index) => (
         <span
           key={index}
-          className={`playground-bar w-[2px] rounded-full bg-wa-text ${playing ? "" : "is-paused"}`}
-          style={{ height, animationDelay: `${index * 0.06}s` }}
+          className={`wa-wave w-0.5 rounded-full bg-wa-text ${playing ? "is-live" : ""}`}
+          style={{ height, animationDelay: `${index * 0.04}s` }}
         />
       ))}
     </span>

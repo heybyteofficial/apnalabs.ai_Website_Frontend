@@ -100,7 +100,7 @@ export default function StatementSections() {
       {headlines.map((item) => (
         <section
           key={item.heading}
-          className="relative flex min-h-[42svh] flex-col bg-paper"
+          className="relative flex min-h-[100svh] flex-col bg-paper sm:min-h-screen"
         >
           <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
             <h2

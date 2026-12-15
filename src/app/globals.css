@@ -307,6 +307,25 @@ h6 {
   background: var(--wa-out);
 }
 
+.wa-wave {
+  transform-origin: center;
+  transform: scaleY(1);
+}
+
+.wa-wave.is-live {
+  animation: wa-wave 0.9s ease-in-out infinite;
+}
+
+@keyframes wa-wave {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
 .sa .sa-bar {
   transform-box: fill-box;
   transform-origin: center;
@@ -379,7 +398,8 @@ h6 {
   }
 
   .playground-reveal,
-  .playground-bar {
+  .playground-bar,
+  .wa-wave {
     opacity: 1;
     transform: none;
     transition: none;
