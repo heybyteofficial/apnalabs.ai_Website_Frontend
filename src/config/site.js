@@ -21,8 +21,26 @@ export const siteConfig = {
   themeColor: colors.paper,
   ogImage: "/og-image.jpg",
   logo: "/favicon.ico",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@apnalabs.ai",
-  twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hi@heybyte.in",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 99638 48414",
+  whatsappUrl:
+    "https://wa.me/919963848414?text=Hi%2C%20interested%20in%20your%20software%20services.%20Free%20for%20a%20quick%20call%3F",
+  socialLinks: {
+    linkedin: "https://www.linkedin.com/company/heybyte/",
+    youtube: "https://youtube.com/@heybyte",
+    twitter: "https://twitter.com/heybyte",
+    instagram: "https://www.instagram.com/heybyteofficial",
+  },
+  twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || "@heybyte",
+  officeLocations: [
+    {
+      city: "RAJAMAHENDRAVARAM",
+      address:
+        "D.No - 79, 04R, 16, Smalamma Temple Area, Syamala Nagar, Postal Colony, Gandhipuram, Rajamahendravaram, Andhra Pradesh 533103",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=17.0005,81.8040",
+    },
+  ],
   googleAnalyticsId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "",
 };
 

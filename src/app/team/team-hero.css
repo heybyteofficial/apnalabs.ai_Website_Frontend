@@ -1,0 +1,68 @@
+.section {
+  padding-block: 44px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 96px;
+  }
+}
+
+.team-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.t-h2 {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-weight: 500;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 0.9rem + 1.25vw, 2.25rem);
+  line-height: 1.08;
+}
+
+.t-small {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.team-card-name {
+  font-family: var(--font-sans);
+}
+
+.team-hero-vertical-title {
+  font-family: var(--font-sans);
+  font-size: clamp(52px, min(19vw, calc((100dvh - 180px) / 3.2)), 145px);
+  line-height: 0.92;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.team-hero-desktop-title {
+  font-family: var(--font-sans);
+  font-size: clamp(100px, 16vw, 270px);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  white-space: nowrap;
+}
