@@ -1,7 +1,7 @@
 // The only place hex codes live. Everything else uses these names.
 
 export const colors = {
-  paper: "#f4f3ee",
+  paper: "#fffffc",
   paperDeep: "#e6e1d6",
   ink: "#1a1916",
   muted: "#5c5952",

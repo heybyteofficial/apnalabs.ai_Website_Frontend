@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect } from "react";
+import { statements } from "@/config/statements";
+
+const inkDim = "rgba(26, 25, 22, 0.14)";
+const inkFull = "rgba(26, 25, 22, 0.85)";
+
+function clamp(value) {
+  if (value < 0) return 0;
+  if (value > 1) return 1;
+  return value;
+}
+
+function WeCopy({ item }) {
+  return (
+    <section className="relative flex min-h-[100svh] flex-col bg-paper sm:min-h-screen">
+      <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
+        <div className="we-copy w-full max-w-3xl text-left">
+          <h2
+            className="text-[clamp(1.25rem,5.6vw,1.875rem)] leading-tight sm:text-3xl md:text-4xl lg:text-5xl"
+            style={{ color: inkFull }}
+          >
+            {item.heading}
+          </h2>
+          <ol className="mt-8 sm:mt-10">
+            {item.list.map((line) => (
+              <li
+                key={line}
+                className="border-t border-black/10 py-6 font-sans text-lg leading-snug font-normal sm:py-7 sm:text-2xl md:text-3xl"
+                style={{ color: inkFull }}
+              >
+                {line}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WeSection() {
+  const item = statements.find((entry) => entry.list);
+  if (!item) return null;
+  return <WeCopy item={item} />;
+}
+
+export default function StatementSections() {
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paint = () => {
+      const height = window.innerHeight;
+      for (const statement of document.querySelectorAll(".statement")) {
+        const words = statement.querySelectorAll(".statement-word");
+        const count = words.length;
+        if (!count) continue;
+        if (reduce) {
+          words.forEach((word) => {
+            word.style.color = inkFull;
+          });
+          continue;
+        }
+        const progress = clamp((0.85 - statement.getBoundingClientRect().top / height) / 0.5);
+        const span = Math.min(1, 2 / count);
+        const step = count > 1 ? (1 - span) / (count - 1) : 0;
+        words.forEach((word, index) => {
+          const amount = clamp((progress - index * step) / span);
+          word.style.color = `rgba(26, 25, 22, ${(0.14 + 0.71 * amount).toFixed(3)})`;
+        });
+      }
+    };
+
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        paint();
+      });
+    };
+
+    paint();
+    if (reduce) return undefined;
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const headlines = statements.filter((item) => !item.list);
+
+  return (
+    <div className="typeform-sections relative">
+      {headlines.map((item) => (
+        <section
+          key={item.heading}
+          className="relative flex min-h-[100svh] flex-col bg-paper sm:min-h-screen"
+        >
+          <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
+            <h2
+              className="statement max-w-2xl text-center text-[clamp(1.25rem,5.6vw,1.875rem)] leading-tight font-light sm:text-3xl md:text-4xl lg:text-5xl"
+              style={{ textWrap: "balance" }}
+            >
+              <span>
+                {item.heading.split(" ").map((word, index, words) => (
+                  <span
+                    key={`${word}-${index}`}
+                    className="statement-word"
+                    style={{ color: inkDim }}
+                  >
+                    {word}
+                    {index < words.length - 1 ? " " : ""}
+                  </span>
+                ))}
+              </span>
+            </h2>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

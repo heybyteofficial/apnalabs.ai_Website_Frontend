@@ -1,7 +1,13 @@
+import FaqSection from "@/components/FaqSection";
+import FooterSection from "@/components/FooterSection";
+import OfferSection from "@/components/OfferSection";
+import PlaygroundSection from "@/components/PlaygroundSection";
+import StatementSections, { WeSection } from "@/components/StatementSections";
+
 const lines = [
-  ["Private AI", "on your own", "infrastructure"],
-  ["Your data", "never leaves", "your perimeter"],
-  ["AI-native", "product studio &", "engineering lab"],
+  ["AI products", "Agents and", "speech"],
+  ["Automations", "for the repeat", "work you run"],
+  ["Apps, cloud,", "DevOps &", "consulting"],
 ];
 
 const letters = [
@@ -17,8 +23,6 @@ const letters = [
 
 const wideType =
   "font-sans text-[9px] uppercase leading-[1.6] tracking-wider text-black/40 sm:text-[11px]";
-
-const narrowType = "font-sans uppercase tracking-wider text-black/40";
 
 function Lines({ parts, className, style }) {
   return (
@@ -50,9 +54,21 @@ function Wordmark({ className, style }) {
 
 export default function Page() {
   return (
-    <section className="relative z-10 h-[calc(100dvh-4rem-1px)] overflow-hidden bg-paper xl:h-[100dvh] xl:-mt-[calc(4rem+1px)]">
-      <div className="hidden h-full flex-col justify-end xl:flex">
-        <div className="relative z-10 mb-14 flex justify-end px-6 sm:px-10 md:px-12">
+    <>
+    <section className="relative z-10 h-[calc(100svh-4rem-1px)] overflow-hidden bg-paper xl:h-[100dvh] xl:-mt-[calc(4rem+1px)]">
+      <div className="hidden h-full flex-col items-center justify-center xl:flex">
+        <div className="relative z-10 flex w-full justify-center">
+          <Wordmark
+            className="hero-wordmark w-fit whitespace-nowrap select-none"
+            style={{
+              fontSize: "min(373px, calc((100vw - 64px) / 4.06))",
+              lineHeight: 0.9,
+              letterSpacing: "-0.02em",
+              paddingBottom: "0.08em",
+            }}
+          />
+        </div>
+        <div className="relative z-10 mt-8 flex justify-center px-6 sm:px-10 md:px-12">
           <div className="flex">
             {lines.map((parts) => (
               <div
@@ -67,77 +83,59 @@ export default function Page() {
             </div>
           </div>
         </div>
-        <div className="relative z-10 mb-[2vh] w-full">
-          <Wordmark
-            className="hero-wordmark whitespace-nowrap select-none"
-            style={{
-              fontSize: "min(373px, calc((100vw - 64px) / 4.06))",
-              lineHeight: 0.9,
-              letterSpacing: "-0.02em",
-              paddingBottom: "0.08em",
-            }}
-          />
-        </div>
       </div>
 
-      <div className="relative h-full bg-paper xl:hidden">
-        <div className="relative h-full overflow-hidden">
-          <div className="absolute inset-0">
-            <div
-              className="relative z-10 flex flex-col px-5"
-              style={{
-                gap: "clamp(12px, 3vh, 20px)",
-                paddingTop: "clamp(40px, 7vh, 64px)",
-              }}
+      <div
+        className="relative h-full bg-paper xl:hidden"
+        style={{ "--mark": "min(calc((100svh - 4rem - 110px) / 4.55), 40vw)" }}
+      >
+        <h1 className="sr-only">apnalabs.ai</h1>
+
+        <div
+          aria-hidden="true"
+          className="hero-wordmark absolute bottom-[86px] left-0.5 rotate-180 whitespace-nowrap select-none [writing-mode:vertical-rl]"
+          style={{ fontSize: "var(--mark)", lineHeight: 0.9, letterSpacing: "-0.02em" }}
+        >
+          {letters.map((letter, index) => (
+            <span
+              key={`${letter.char}-${index}`}
+              className={letter.accent ? "text-terracotta" : "text-black/85"}
             >
-              {lines.map((parts) => (
-                <div key={parts[0]} className="border-l-2 border-black/15 pl-3">
-                  <Lines
-                    parts={parts}
-                    className={narrowType}
-                    style={{
-                      fontSize: "clamp(8px, 2.5vw, 10px)",
-                      lineHeight: 1.7,
-                    }}
-                  />
-                </div>
-              ))}
-              <div className="border-l-2 border-black/15 pl-3">
-                <Lines
-                  parts={["Copyright ©2026", "Apna Labs"]}
-                  className={narrowType}
-                  style={{
-                    fontSize: "clamp(8px, 2.5vw, 10px)",
-                    lineHeight: 1.7,
-                  }}
-                />
-              </div>
-            </div>
+              {letter.char}
+            </span>
+          ))}
+          <span className="text-terracotta" style={{ fontSize: "0.4em" }}>
+            .ai
+          </span>
+        </div>
+
+        <div
+          className="absolute right-5 bottom-[84px]"
+          style={{ left: "calc(var(--mark) * 0.9 + 18px)" }}
+        >
+          {lines.map((parts, index) => (
             <div
-              className="pointer-events-none absolute right-0 bottom-0 flex items-end justify-end select-none"
-              style={{
-                top: "clamp(34px, 6vh, 56px)",
-                width: "55%",
-                paddingRight: "4vw",
-                paddingBottom: "calc(clamp(11.5vh, 14.5vh, 18.5vh) - 4rem - 1px)",
-              }}
+              key={parts[0]}
+              className={`border-t border-line py-3.5 ${index === lines.length - 1 ? "border-b" : ""}`}
             >
-              <Wordmark
-                className="hero-wordmark whitespace-nowrap"
-                style={{
-                  fontSize: "clamp(100px, 34vw, 190px)",
-                  lineHeight: 0.92,
-                  letterSpacing: "-0.02em",
-                  writingMode: "vertical-rl",
-                  textOrientation: "mixed",
-                  transform: "rotate(180deg)",
-                  paddingTop: "5vh",
-                }}
-              />
+              <p className="font-serif text-[clamp(20px,6.6vw,26px)] leading-[1.1] text-ink">
+                {parts[0]}
+              </p>
+              <p className="mt-1 font-sans text-sm leading-snug text-muted first-letter:uppercase">
+                {parts.slice(1).join(" ")}
+              </p>
             </div>
-          </div>
+          ))}
+          <p className="mt-4 font-sans text-xs text-muted">© 2026 Apna Labs</p>
         </div>
       </div>
     </section>
+    <PlaygroundSection />
+    <StatementSections />
+    <OfferSection />
+    <WeSection />
+    <FaqSection />
+    <FooterSection />
+    </>
   );
 }

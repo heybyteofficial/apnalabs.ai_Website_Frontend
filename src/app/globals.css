@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "ITC New Baskerville";
-  src: url("/fonts/ITCNewBaskerville-Roman.woff2") format("woff2");
+  font-family: "ITC New Baskerville Std";
+  src: url("/fonts/NewBaskervilleStd-Roman.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "ITC New Baskerville";
-  src: url("/fonts/ITCNewBaskerville-Italic.woff2") format("woff2");
+  font-family: "ITC New Baskerville Std";
+  src: url("/fonts/NewBaskervilleStd-Italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "ITC New Baskerville";
-  src: url("/fonts/ITCNewBaskerville-Semibold.woff2") format("woff2");
-  font-weight: 500;
+  font-family: "ITC New Baskerville Std";
+  src: url("/fonts/NewBaskervilleStd-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "ITC New Baskerville";
-  src: url("/fonts/ITCNewBaskerville-Bold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
+  font-family: "ITC New Baskerville Std";
+  src: url("/fonts/NewBaskervilleStd-BoldIt.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -48,7 +48,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins), "Poppins", sans-serif;
-  --font-serif: "ITC New Baskerville", var(--font-poppins), sans-serif;
+  --font-serif: "ITC New Baskerville Std", var(--font-poppins), sans-serif;
   --font-logo: var(--font-josefin), "Josefin Sans", sans-serif;
   --font-mono: var(--font-poppins), "Poppins", sans-serif;
 }
@@ -79,7 +79,12 @@ h4,
 h5,
 h6 {
   font-family: var(--font-serif);
-  font-weight: 500;
+  font-weight: 400;
+}
+
+.we-copy li {
+  font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 ::selection {
@@ -231,9 +236,56 @@ h6 {
   font-weight: 500;
 }
 
+.playground-reveal {
+  opacity: 0;
+  transform: scale(0.96) translateY(28px);
+  transition:
+    opacity 1s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.playground-reveal.is-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@media (max-width: 767px) {
+  .playground-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes playground-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.playground-bar {
+  transform-origin: center;
+  animation: playground-bar 0.9s ease-in-out infinite;
+}
+
+.playground-bar.is-paused {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .btn::before {
     transition: none;
+  }
+
+  .playground-reveal,
+  .playground-bar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
   }
 }
