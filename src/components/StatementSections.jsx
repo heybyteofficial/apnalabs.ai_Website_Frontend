@@ -61,7 +61,9 @@ export default function StatementSections() {
           });
           continue;
         }
-        const progress = clamp((0.85 - statement.getBoundingClientRect().top / height) / 0.5);
+        const rect = statement.getBoundingClientRect();
+        const mid = (rect.top + rect.bottom) / 2 / height;
+        const progress = clamp((0.92 - mid) / 0.3);
         const span = Math.min(1, 2 / count);
         const step = count > 1 ? (1 - span) / (count - 1) : 0;
         words.forEach((word, index) => {
@@ -81,6 +83,7 @@ export default function StatementSections() {
     };
 
     paint();
+    window.__stmt = { reduce, paint };
     if (reduce) return undefined;
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
