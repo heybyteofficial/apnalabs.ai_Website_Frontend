@@ -1,0 +1,143 @@
+.section {
+  padding-block: 44px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 72px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 96px;
+  }
+}
+
+.team-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.team-section-surface {
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--terracotta) 7%, var(--paper)) 0%,
+    var(--paper) 320px
+  );
+}
+
+.team-header-surface {
+  background-color: color-mix(in srgb, var(--terracotta) 14%, var(--paper));
+}
+
+.team-section-heading {
+  max-width: 48rem;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.t-h2 {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-weight: 400;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+  line-height: 1.08;
+}
+
+.t-small {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.team-card-name {
+  font-family: var(--font-sans);
+}
+
+.team-hero-vertical-title {
+  font-family: var(--font-sans);
+  font-size: clamp(52px, min(19vw, calc((100dvh - 180px) / 3.2)), 145px);
+  line-height: 0.92;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.team-hero-surface {
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--terracotta) 14%, var(--paper)) 0%,
+    color-mix(in srgb, var(--terracotta) 14%, var(--paper)) 12%,
+    color-mix(in srgb, var(--terracotta) 45%, var(--paper)) 100%
+  );
+}
+
+html:has(.team-hero-surface) {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+html:has(.team-hero-surface)::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.team-hero-surface) {
+    scroll-behavior: auto;
+  }
+}
+
+.team-hero-desktop-title {
+  font-family: "ITC New Baskerville", serif;
+  font-size: clamp(88px, 13vw, 200px);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.team-hero-mobile-title {
+  font-family: "ITC New Baskerville", serif;
+  font-size: clamp(4.5rem, 24vw, 6.5rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.team-hero-side-copy {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
+  white-space: nowrap;
+}
+
+.team-hero-side-copy-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.team-hero-mobile-scroll {
+  white-space: nowrap;
+}

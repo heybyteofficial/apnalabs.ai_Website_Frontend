@@ -165,6 +165,15 @@ h6 {
   }
 }
 
+.footer-wordmark-display {
+  font-family: var(--font-josefin), "Josefin Sans", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 15.5vw, 13rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--terracotta);
+}
+
 .btn {
   isolation: isolate;
   position: relative;

@@ -1,0 +1,99 @@
+.contact-hero-surface {
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--terracotta) 14%, var(--paper)) 0%,
+    color-mix(in srgb, var(--terracotta) 14%, var(--paper)) 12%,
+    color-mix(in srgb, var(--terracotta) 45%, var(--paper)) 100%
+  );
+}
+
+html:has(.contact-hero-surface) {
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+html:has(.contact-hero-surface)::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.contact-hero-surface) {
+    scroll-behavior: auto;
+  }
+}
+
+.contact-section-surface {
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--terracotta) 7%, var(--paper)) 0%,
+    var(--paper) 320px
+  );
+}
+
+.contact-header-surface {
+  background-color: color-mix(in srgb, var(--terracotta) 14%, var(--paper));
+}
+
+.contact-hero-eyebrow,
+.contact-hero-side-copy {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  line-height: 1.55;
+  text-transform: uppercase;
+}
+
+.contact-hero-eyebrow {
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+}
+
+.contact-hero-side-copy {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--muted) 80%, transparent);
+  white-space: nowrap;
+}
+
+.contact-hero-side-copy-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.contact-hero-mobile-scroll {
+  white-space: nowrap;
+}
+
+.contact-hero-title {
+  font-family: "ITC New Baskerville", serif;
+  font-size: clamp(72px, 12vw, 180px);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.contact-hero-mobile-title {
+  font-family: "ITC New Baskerville", serif;
+  font-size: clamp(3.75rem, 21vw, 6rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.contact-question-h2 {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+
+.contact-underline-input:focus,
+.contact-underline-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
