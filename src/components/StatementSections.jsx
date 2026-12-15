@@ -14,7 +14,7 @@ function clamp(value) {
 
 function WeCopy({ item }) {
   return (
-    <section className="relative flex min-h-[100svh] flex-col bg-paper sm:min-h-screen">
+    <section className="relative mt-16 flex min-h-[100svh] flex-col bg-paper sm:mt-24 sm:min-h-screen md:mt-32">
       <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
         <div className="we-copy w-full max-w-3xl text-left">
           <h2
@@ -96,11 +96,11 @@ export default function StatementSections() {
   const headlines = statements.filter((item) => !item.list);
 
   return (
-    <div className="typeform-sections relative">
+    <div className="typeform-sections relative pt-16 sm:pt-24 md:pt-32">
       {headlines.map((item) => (
         <section
           key={item.heading}
-          className="relative flex min-h-[100svh] flex-col bg-paper sm:min-h-screen"
+          className="relative flex min-h-[42svh] flex-col bg-paper"
         >
           <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
             <h2

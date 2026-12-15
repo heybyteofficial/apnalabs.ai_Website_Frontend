@@ -1,3 +1,4 @@
+import FooterSection from "@/components/FooterSection";
 import { pageMeta } from "@/config/site";
 import ContactHero from "./ContactHero";
 import ContactSection from "./ContactSection";
@@ -14,6 +15,7 @@ export default function ContactPage() {
     <div className="bg-paper text-ink">
       <ContactHero />
       <ContactSection />
+      <FooterSection />
     </div>
   );
 }

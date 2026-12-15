@@ -1,3 +1,4 @@
+import FooterSection from "@/components/FooterSection";
 import { pageMeta } from "@/config/site";
 import TeamHero from "./TeamHero";
 import LeadershipSection from "./LeadershipSection";
@@ -16,6 +17,7 @@ export default function TeamPage() {
       <TeamHero />
       <LeadershipSection />
       <CoreTeamSection />
+      <FooterSection />
     </div>
   );
 }

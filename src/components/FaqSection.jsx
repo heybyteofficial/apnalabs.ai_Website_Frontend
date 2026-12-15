@@ -7,7 +7,7 @@ export default function FaqSection() {
   const [open, setOpen] = useState(null);
 
   return (
-    <section className="relative bg-paper px-4 py-16 sm:px-10 sm:py-24 md:px-12 md:py-32">
+    <section className="relative bg-paper px-4 pt-16 sm:px-10 sm:pt-24 md:px-12 md:pt-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 grid grid-cols-1 items-end gap-8 md:mb-20 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7">

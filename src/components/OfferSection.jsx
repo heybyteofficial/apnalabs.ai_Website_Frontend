@@ -9,7 +9,7 @@ export default function OfferSection() {
   return (
     <section
       aria-label="What we build and services"
-      className="bg-paper px-4 py-16 sm:px-10 sm:py-24 md:px-12 md:py-32"
+      className="bg-paper px-4 pt-16 sm:px-10 sm:pt-24 md:px-12 md:pt-32"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-24">
         {offerGroups.map((group) => (
