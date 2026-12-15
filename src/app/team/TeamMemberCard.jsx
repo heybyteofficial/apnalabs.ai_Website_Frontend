@@ -79,13 +79,13 @@ export default function TeamMemberCard({ member }) {
               alt={`Portrait of ${member.name}`}
               loading="lazy"
               onError={() => setImgError(true)}
-              className="absolute inset-0 h-full w-full object-cover object-top grayscale contrast-105"
+              className="absolute inset-0 h-full w-full object-cover object-top grayscale"
             />
           )}
         </div>
 
         <div className="flex flex-1 flex-col pt-3.5">
-          <h3 className="team-card-name text-[15px] font-medium text-ink">
+          <h3 className="team-card-name text-[15px] font-medium text-terracotta">
             {member.name}
           </h3>
 

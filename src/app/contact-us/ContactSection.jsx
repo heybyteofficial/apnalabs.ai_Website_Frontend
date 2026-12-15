@@ -64,7 +64,7 @@ function ArrowLeftIcon() {
 }
 
 const underlineInputClass =
-  "contact-underline-input mt-8 sm:mt-10 w-full rounded-none border-b border-line bg-transparent pb-3 text-2xl sm:text-3xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-ink focus:outline-none";
+  "contact-underline-input mt-8 sm:mt-10 w-full rounded-none border-b border-line bg-transparent pb-3 text-2xl sm:text-3xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-terracotta focus:outline-none";
 
 export default function ContactSection() {
   const [step, setStep] = useState(1);
@@ -170,7 +170,7 @@ export default function ContactSection() {
     return (
       <section
         aria-live="polite"
-        className="flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center bg-paper px-6 text-center"
+        className="contact-section-surface flex min-h-[calc(100svh-4rem)] flex-col items-center justify-center border-t border-line px-6 text-center"
       >
         <div className="mx-auto w-full max-w-3xl">
           <p className="mb-4 text-[10px] uppercase tracking-widest text-muted/70 sm:text-xs">
@@ -200,7 +200,7 @@ export default function ContactSection() {
   return (
     <section
       aria-labelledby="contact-step-heading"
-      className="flex min-h-[calc(100svh-4rem)] flex-col bg-paper"
+      className="contact-section-surface flex min-h-[calc(100svh-4rem)] flex-col border-t border-line"
     >
       <form
         noValidate
@@ -224,7 +224,7 @@ export default function ContactSection() {
             className="mt-3 mb-10 h-px w-full bg-line sm:mb-14"
           >
             <div
-              className="h-full bg-ink transition-all duration-300"
+              className="h-full bg-terracotta transition-all duration-300"
               style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
             />
           </div>
@@ -343,7 +343,7 @@ export default function ContactSection() {
                   onChange={(e) => updateField("budget", e.target.value)}
                   placeholder="₹50k - ₹2L"
                   aria-label="Project budget"
-                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-ink focus:outline-none sm:text-2xl"
+                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-terracotta focus:outline-none sm:text-2xl"
                 />
                 <input
                   id="timeline"
@@ -353,7 +353,7 @@ export default function ContactSection() {
                   onChange={(e) => updateField("timeline", e.target.value)}
                   placeholder="2 Months"
                   aria-label="Project timeline"
-                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-ink focus:outline-none sm:text-2xl"
+                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-terracotta focus:outline-none sm:text-2xl"
                 />
                 <input
                   id="state"
@@ -363,7 +363,7 @@ export default function ContactSection() {
                   onChange={(e) => updateField("state", e.target.value)}
                   placeholder="Rajahmundry, AP"
                   aria-label="State or location"
-                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-ink focus:outline-none sm:text-2xl"
+                  className="contact-underline-input w-full rounded-none border-b border-line bg-transparent pb-3 text-xl font-light text-ink placeholder:text-muted/40 transition-colors focus:border-terracotta focus:outline-none sm:text-2xl"
                 />
               </div>
             </div>

@@ -160,7 +160,7 @@ export default function SiteFooter() {
   const office = siteConfig.officeLocations[0];
 
   return (
-    <footer className="font-logo overflow-hidden border-t border-line bg-paper">
+    <footer className="overflow-hidden border-t border-line bg-paper">
       <div className="site-container pt-14 pb-8 sm:pt-16 sm:pb-10 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left brand, socials, copyright & address */}
@@ -201,7 +201,7 @@ export default function SiteFooter() {
           >
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h3 className="font-logo text-[10px] font-medium uppercase tracking-[0.14em] text-muted/75">
+                <h3 className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted/75">
                   {col.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -239,17 +239,6 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      {/* Monumental Sarvam-style full-width wordmark in Josefin Sans */}
-      <div
-        aria-hidden="true"
-        className="site-container overflow-hidden pt-2 pb-14 select-none lg:pt-4 lg:pb-0"
-      >
-        <p className="footer-wordmark-display w-full translate-y-[0.06em] whitespace-nowrap text-center lowercase">
-          <span>apna</span>
-          <span className="text-ink">labs</span>
-          <span>.ai</span>
-        </p>
-      </div>
     </footer>
   );
 }

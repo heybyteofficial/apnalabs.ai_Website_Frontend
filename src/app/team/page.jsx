@@ -2,7 +2,6 @@ import { pageMeta } from "@/config/site";
 import TeamHero from "./TeamHero";
 import LeadershipSection from "./LeadershipSection";
 import CoreTeamSection from "./CoreTeamSection";
-import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMeta({
   title: "Team",
@@ -17,7 +16,6 @@ export default function TeamPage() {
       <TeamHero />
       <LeadershipSection />
       <CoreTeamSection />
-      <SiteFooter />
     </div>
   );
 }

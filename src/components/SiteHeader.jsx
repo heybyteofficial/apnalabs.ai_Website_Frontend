@@ -86,6 +86,8 @@ function WhatsAppIcon() {
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const isContactOrTeamPage =
+    pathname === "/contact-us" || pathname === "/team";
   const closeRef = useRef(null);
   const [open, setOpen] = useState(false);
   const year = new Date().getFullYear();
@@ -114,7 +116,15 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-transparent bg-paper/95 backdrop-blur transition-[border-color] duration-200 supports-[backdrop-filter]:bg-paper/85">
+      <header
+        className={`sticky top-0 z-50 border-b border-transparent backdrop-blur transition-[border-color] duration-200 ${
+          pathname === "/team"
+            ? "team-header-surface"
+            : pathname === "/contact-us"
+              ? "contact-header-surface"
+              : "bg-paper/95 supports-[backdrop-filter]:bg-paper/85"
+        }`}
+      >
         <a href="#content" className="skip-link">
           Skip to content
         </a>
@@ -193,30 +203,47 @@ export default function SiteHeader() {
       </div>
 
       <div
-        className={`${open ? "hidden" : "flex"} pointer-events-none fixed right-0 bottom-0 left-0 z-50 items-center justify-between px-4 py-3 lg:hidden`}
+        className={`${open ? "hidden" : "flex"} pointer-events-none fixed right-0 bottom-0 left-0 z-50 items-center px-4 py-3 lg:hidden ${
+          isContactOrTeamPage ? "justify-end" : "justify-between"
+        }`}
       >
+        {!isContactOrTeamPage && (
+          <div className="pointer-events-auto flex items-center gap-0">
+            <button
+              type="button"
+              className="border border-line bg-paper p-3"
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              <MenuIcon />
+            </button>
+          </div>
+        )}
         <div className="pointer-events-auto flex items-center gap-0">
-          <button
-            type="button"
-            className="border border-line bg-paper p-3"
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            <MenuIcon />
-          </button>
-        </div>
-        <div className="pointer-events-auto flex items-center gap-0">
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-line bg-paper p-3 transition-colors hover:border-ink"
-            aria-label={`Chat with ${siteConfig.name} on WhatsApp`}
-          >
-            <WhatsAppIcon />
-          </a>
+          {isContactOrTeamPage ? (
+            <button
+              type="button"
+              className="border border-line bg-paper p-3"
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              <MenuIcon />
+            </button>
+          ) : (
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-line bg-paper p-3 transition-colors hover:border-ink"
+              aria-label={`Chat with ${siteConfig.name} on WhatsApp`}
+            >
+              <WhatsAppIcon />
+            </a>
+          )}
         </div>
       </div>
     </>
