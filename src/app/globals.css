@@ -226,6 +226,11 @@ h6 {
   clip-path: inset(50%);
 }
 
+.hero-wordmark {
+  font-family: var(--font-logo);
+  font-weight: 500;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .btn::before {

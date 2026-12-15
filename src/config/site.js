@@ -22,6 +22,9 @@ export const siteConfig = {
   ogImage: "/og-image.jpg",
   logo: "/favicon.ico",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@apnalabs.ai",
+  whatsappUrl:
+    process.env.NEXT_PUBLIC_WHATSAPP_URL ||
+    "https://wa.me/?text=Hi%2C%20I%27d%20like%20to%20talk%20with%20Apna%20Labs.",
   twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || "",
   googleAnalyticsId: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "",
 };
