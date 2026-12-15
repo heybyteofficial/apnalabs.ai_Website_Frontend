@@ -1,13 +1,13 @@
 // The only place hex codes live. Everything else uses these names.
 
 export const colors = {
-  paper: "#ffffff",
+  paper: "#f4f3ee",
   paperDeep: "#e6e1d6",
   ink: "#1a1916",
   muted: "#5c5952",
   line: "#d4cfc3",
   accent: "#1e4636",
-  terracotta: "#C4622D",
+  terracotta: "#d97757",
   btnInk: "#000000b3",
   btnLine: "#00000026",
 };

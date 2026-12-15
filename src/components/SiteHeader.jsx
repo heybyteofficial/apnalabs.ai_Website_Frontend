@@ -98,7 +98,7 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-transparent bg-white/95 backdrop-blur transition-[border-color] duration-200 supports-[backdrop-filter]:bg-white/85">
+      <header className="sticky top-0 z-50 border-b border-transparent bg-paper/95 backdrop-blur transition-[border-color] duration-200 supports-[backdrop-filter]:bg-paper/85">
         <a href="#content" className="skip-link">
           Skip to content
         </a>
@@ -131,7 +131,7 @@ export default function SiteHeader() {
 
       <div
         id="mobile-menu"
-        className={`${open ? "flex" : "hidden"} fixed inset-0 z-[100] flex-col bg-white lg:hidden`}
+        className={`${open ? "flex" : "hidden"} fixed inset-0 z-[100] flex-col bg-paper lg:hidden`}
       >
         <div className="flex items-center justify-between px-5 py-4">
           <Link href="/" aria-label="apnalabs.ai, home">
@@ -182,7 +182,7 @@ export default function SiteHeader() {
         <div className="pointer-events-auto flex items-center gap-0">
           <button
             type="button"
-            className="border border-black/10 bg-white p-3"
+            className="border border-black/10 bg-paper p-3"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
