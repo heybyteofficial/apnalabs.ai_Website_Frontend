@@ -47,7 +47,7 @@ function ContactIntro({ mobile = false }) {
         ideas to help move it forward.
       </p>
       <a
-        href="#contact-step-heading"
+        href="#contact-section"
         className={`inline-flex min-h-11 items-center border-b border-terracotta px-1 text-ink transition-colors hover:text-terracotta uppercase ${
           mobile
             ? "mt-6 gap-2 text-[10px] tracking-[0.15em]"

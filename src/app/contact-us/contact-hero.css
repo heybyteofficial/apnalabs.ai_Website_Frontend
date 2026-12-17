@@ -92,6 +92,10 @@ html:has(.contact-hero-surface)::-webkit-scrollbar {
   letter-spacing: -0.035em;
 }
 
+.contact-success-h2 {
+  color: var(--terracotta);
+}
+
 .contact-underline-input:focus,
 .contact-underline-input:focus-visible {
   outline: none;

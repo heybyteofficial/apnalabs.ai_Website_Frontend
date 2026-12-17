@@ -176,7 +176,7 @@ export default function ContactSection() {
           <p className="mb-4 text-[10px] uppercase tracking-widest text-muted/70 sm:text-xs">
             Inquiry Submitted
           </p>
-          <h2 className="contact-question-h2 text-3xl leading-tight sm:text-5xl">
+          <h2 className="contact-question-h2 contact-success-h2 text-3xl leading-tight sm:text-5xl">
             Request received!
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
@@ -199,8 +199,9 @@ export default function ContactSection() {
 
   return (
     <section
+      id="contact-section"
       aria-labelledby="contact-step-heading"
-      className="contact-section-surface flex min-h-[calc(100svh-4rem)] flex-col border-t border-line"
+      className="contact-section-surface scroll-mt-16 flex min-h-[calc(100svh-4rem)] flex-col border-t border-line"
     >
       <form
         noValidate
