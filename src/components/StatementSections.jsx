@@ -114,7 +114,7 @@ export default function StatementSections() {
       {headlines.map((item) => (
         <section
           key={item.heading}
-          className="relative flex min-h-[40svh] flex-col bg-paper sm:min-h-screen"
+          className="relative flex min-h-[55svh] flex-col bg-paper sm:min-h-screen"
         >
           <div className="flex flex-1 flex-col items-center justify-center px-6 max-[239px]:px-1 sm:px-16 md:px-24">
             <h2
