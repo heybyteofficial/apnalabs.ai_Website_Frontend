@@ -16,14 +16,14 @@ export default function PrivacyPolicyPage() {
       <div className="site-container py-16 sm:py-24">
         <div className="max-w-3xl">
           <p className="eyebrow mb-3">Legal</p>
-          <h1 className="font-sans text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+          <h1 className="font-sans text-3xl font-medium tracking-tight text-ink max-[239px]:text-[8px] sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="mt-2 text-xs uppercase tracking-wider text-muted">
+          <p className="mt-2 text-xs uppercase tracking-wider text-muted max-[239px]:text-[8px]">
             Last updated: 11 November 2026
           </p>
 
-          <div className="mt-8 space-y-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted">
+          <div className="mt-8 space-y-8 border-t border-line pt-8 text-[14px] leading-relaxed text-muted max-[239px]:break-words max-[239px]:text-[8px]">
             <p>
               This website, apnalabs.ai, is operated by Apna Labs (Lakve
               Technologies Private Limited) (&quot;we&quot;, &quot;us&quot;,

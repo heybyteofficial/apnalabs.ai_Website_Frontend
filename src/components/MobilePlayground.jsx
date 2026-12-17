@@ -33,7 +33,7 @@ function useInView(threshold) {
 
 export default function MobilePlayground({ reduced }) {
   return (
-    <div className="flex w-full flex-col gap-8 md:hidden">
+    <div className="flex w-full flex-col gap-8 max-[239px]:hidden md:hidden">
       <WhatsAppChat reduced={reduced} />
     </div>
   );

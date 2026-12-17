@@ -104,6 +104,28 @@ html:has(.team-hero-surface)::-webkit-scrollbar {
   }
 }
 
+@media (max-width: 239px) {
+  .team-section-heading {
+    padding-bottom: 8px;
+  }
+
+  .t-h2 {
+    font-size: 8px;
+    line-height: 1.2;
+  }
+
+  .team-eyebrow,
+  .team-section-heading > p:not(.team-eyebrow) {
+    font-size: 8px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .t-small {
+    font-size: 8px;
+  }
+}
+
 .team-hero-desktop-title {
   font-family: "ITC New Baskerville", serif;
   font-size: clamp(88px, 13vw, 200px);

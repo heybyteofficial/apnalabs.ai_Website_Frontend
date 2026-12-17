@@ -63,10 +63,10 @@ export default function PlaygroundSection() {
     >
       <div className="relative mx-auto flex w-[88%] flex-col items-center gap-8 md:w-10/12 md:gap-14">
         <div className="flex flex-col items-center gap-4 text-center">
-          <h2 className="max-w-3xl text-[28px] leading-[1.2] tracking-[-0.02em] whitespace-pre-line text-ink md:text-[36px]">
+          <h2 className="max-w-3xl text-[28px] leading-[1.2] tracking-[-0.02em] whitespace-pre-line text-ink max-[239px]:text-[10px] md:text-[36px]">
             {playgroundSection.heading}
           </h2>
-          <p className="font-sans text-base leading-relaxed text-muted md:text-lg">
+          <p className="font-sans text-base leading-relaxed text-muted max-[239px]:text-[8px] md:text-lg">
             {playgroundSection.note}
           </p>
         </div>
@@ -150,7 +150,7 @@ function MobileAgentSlot({ reduced }) {
   }, []);
 
   return (
-    <div ref={ref} className="w-full rounded-[28px] border border-line bg-paper md:hidden">
+    <div ref={ref} className="w-full rounded-[28px] border border-line bg-paper max-[239px]:hidden md:hidden">
       <AgentsPanel live={live} reduced={reduced} />
     </div>
   );

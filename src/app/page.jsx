@@ -110,7 +110,7 @@ export default function Page() {
         </div>
 
         <div
-          className="absolute right-5 bottom-[84px]"
+          className="absolute right-5 bottom-[84px] max-[239px]:hidden"
           style={{ left: "calc(var(--mark) * 0.9 + 18px)" }}
         >
           {lines.map((parts, index) => (

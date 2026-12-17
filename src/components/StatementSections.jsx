@@ -15,10 +15,10 @@ function clamp(value) {
 function WeCopy({ item }) {
   return (
     <section className="relative flex flex-col bg-paper py-20 sm:mt-24 sm:min-h-screen sm:py-0 md:mt-32">
-      <div className="flex flex-1 flex-col items-center justify-center px-10 sm:px-16 md:px-24">
+      <div className="flex flex-1 flex-col items-center justify-center px-10 max-[239px]:px-1 sm:px-16 md:px-24">
         <div className="we-copy w-full max-w-3xl text-left">
           <h2
-            className="text-[clamp(1.25rem,5.6vw,1.875rem)] leading-tight sm:text-3xl md:text-4xl lg:text-5xl"
+            className="text-[clamp(1.25rem,5.6vw,1.875rem)] leading-tight max-[239px]:text-[8px] sm:text-3xl md:text-4xl lg:text-5xl"
             style={{ color: inkFull }}
           >
             {item.heading}
@@ -27,7 +27,7 @@ function WeCopy({ item }) {
             {item.list.map((line) => (
               <li
                 key={line}
-                className="border-t border-black/10 py-6 font-sans text-lg leading-snug font-normal sm:py-7 sm:text-2xl md:text-3xl"
+                className="border-t border-black/10 py-6 font-sans text-lg leading-snug font-normal max-[239px]:py-1 max-[239px]:text-[8px] sm:py-7 sm:text-2xl md:text-3xl"
                 style={{ color: inkFull }}
               >
                 {line}
@@ -116,9 +116,9 @@ export default function StatementSections() {
           key={item.heading}
           className="relative flex min-h-[40svh] flex-col bg-paper sm:min-h-screen"
         >
-          <div className="flex flex-1 flex-col items-center justify-center px-6 sm:px-16 md:px-24">
+          <div className="flex flex-1 flex-col items-center justify-center px-6 max-[239px]:px-1 sm:px-16 md:px-24">
             <h2
-              className="statement max-w-2xl text-center text-[clamp(1.5rem,7vw,2rem)] leading-tight font-light sm:text-3xl md:text-4xl lg:text-5xl"
+              className="statement max-w-2xl text-center text-[clamp(1.5rem,7vw,2rem)] leading-tight font-light max-[239px]:text-[8px] sm:text-3xl md:text-4xl lg:text-5xl"
               style={{ textWrap: "balance" }}
             >
               <span>

@@ -4,12 +4,13 @@ import TeamMemberCard from "./TeamMemberCard";
 export default function LeadershipSection() {
   return (
     <section
-      aria-labelledby="founders-title"
-      className="team-section-surface site-container section"
+      id="founders-title"
+      aria-labelledby="leadership-title"
+      className="team-section-surface site-container section scroll-mt-16"
     >
       <div className="team-section-heading">
         <p className="team-eyebrow mb-3 text-terracotta">01 — Founders</p>
-        <h2 id="founders-title" className="t-h2">
+        <h2 id="leadership-title" className="t-h2">
           Leadership
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted">
@@ -18,7 +19,7 @@ export default function LeadershipSection() {
         </p>
       </div>
 
-      <ul className="mt-10 grid gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      <ul className="mt-10 grid gap-x-8 gap-y-12 max-[239px]:hidden sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
         {LEADERSHIP_MEMBERS.map((member) => (
           <TeamMemberCard key={member.id} member={member} />
         ))}

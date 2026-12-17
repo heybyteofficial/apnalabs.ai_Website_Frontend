@@ -3,7 +3,7 @@ import "./team-hero.css";
 
 export default function TeamHero() {
   return (
-    <section className="team-hero-surface relative z-10 h-[calc(100dvh-4rem)] min-h-[360px] overflow-hidden">
+    <section className="team-hero-surface relative z-10 h-[calc(100dvh-4rem)] min-h-[360px] overflow-hidden max-[239px]:hidden">
       {/* Desktop & Tablet (>= 768px / md) */}
       <div className="relative hidden h-full md:block">
         <div className="absolute bottom-6 left-6 z-10 flex items-end gap-3 border-l border-line pl-3 lg:bottom-10 lg:left-10">

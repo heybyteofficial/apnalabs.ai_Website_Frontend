@@ -21,7 +21,7 @@ export default function CoreTeamSection() {
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-x-8 gap-y-12 max-[239px]:hidden sm:mt-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {CORE_TEAM_MEMBERS.map((member) => (
             <TeamMemberCard key={member.id} member={member} />
           ))}

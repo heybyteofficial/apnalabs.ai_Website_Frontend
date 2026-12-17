@@ -197,11 +197,11 @@ export default function SiteFooter() {
           {/* Right link columns */}
           <nav
             aria-label="Footer"
-            className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-8"
+            className="grid grid-cols-2 gap-x-8 gap-y-10 max-[239px]:grid-cols-1 max-[239px]:gap-y-4 sm:grid-cols-4 lg:col-span-8"
           >
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h3 className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted/75">
+                <h3 className="font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted/75 max-[239px]:text-[8px]">
                   {col.title}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -218,14 +218,14 @@ export default function SiteFooter() {
                               ? "noopener noreferrer"
                               : undefined
                           }
-                          className="text-[13px] text-ink/80 transition-colors hover:text-ink"
+                          className="break-words text-[13px] text-ink/80 transition-colors hover:text-ink max-[239px]:text-[8px]"
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="text-[13px] text-ink/80 transition-colors hover:text-ink"
+                          className="break-words text-[13px] text-ink/80 transition-colors hover:text-ink max-[239px]:text-[8px]"
                         >
                           {item.label}
                         </Link>

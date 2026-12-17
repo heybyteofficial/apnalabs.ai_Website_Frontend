@@ -63,7 +63,7 @@ function ContactIntro({ mobile = false }) {
 
 export default function ContactHero() {
   return (
-    <section className="contact-hero-surface relative z-10 h-[calc(100dvh-4rem)] min-h-[360px] overflow-hidden">
+    <section className="contact-hero-surface relative z-10 h-[calc(100dvh-4rem)] min-h-[360px] overflow-hidden max-[239px]:hidden">
       <div className="relative hidden h-full md:block">
         <div className="absolute bottom-6 left-6 z-10 border-l border-line pl-3 lg:bottom-10 lg:left-10">
           <p className="contact-hero-side-copy">

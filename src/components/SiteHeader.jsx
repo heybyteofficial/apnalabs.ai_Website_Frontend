@@ -123,7 +123,7 @@ export default function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 max-[239px]:hidden">
             <Link className="btn hidden sm:inline-flex !px-8" href="/contact-us">
               Contact
             </Link>
